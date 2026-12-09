@@ -45,29 +45,29 @@ export const Navbar: React.FC<NavbarProps> = ({
         borderColor: 'var(--border-hairline)',
       }}
     >
-      <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 sm:h-20 max-w-[1320px] items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-3.5 sm:px-8">
         {/* Zona 1: Identidad / Marca (Nunca se parte en 2 líneas) */}
         <a
           href="#top"
-          className="flex shrink-0 items-center gap-3.5 text-left group focus:outline-none"
+          className="flex min-w-0 flex-1 sm:flex-initial xl:shrink-0 items-center gap-2.5 sm:gap-3.5 text-left group focus:outline-none"
         >
           <img
             src="/logo-fp.webp"
             alt={PROFILE_INFO.monogram}
             width={40}
             height={40}
-            className="h-10 w-10 shrink-0 rounded-xl border object-cover shadow-xs transition-transform group-hover:scale-105"
+            className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl border object-cover shadow-xs transition-transform group-hover:scale-105"
             style={{ borderColor: 'var(--border-strong)' }}
           />
-          <div className="flex flex-col whitespace-nowrap">
+          <div className="flex min-w-0 flex-col">
             <span
-              className="text-[15.5px] font-extrabold tracking-tight leading-snug"
+              className="truncate text-sm sm:text-[15.5px] font-extrabold tracking-tight leading-snug"
               style={{ color: 'var(--text-primary)' }}
             >
               {PROFILE_INFO.shortName}
             </span>
             <span
-              className="font-mono-tech text-[11px] leading-tight"
+              className="font-mono-tech truncate text-[10px] sm:text-[11px] leading-tight"
               style={{ color: 'var(--text-muted)' }}
             >
               {t.navRole}
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Zona 3: Controles y Acciones Derecha (Todos en una sola línea con buen aire) */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {/* Botón Buscador / Menú Rápido (Ctrl+K) */}
           <button
             type="button"
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="font-mono-tech inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-semibold cursor-pointer transition-colors"
+            className="font-mono-tech inline-flex h-8 sm:h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2 sm:px-3 text-xs font-semibold cursor-pointer transition-colors"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border cursor-pointer transition-colors"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border cursor-pointer transition-colors"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex xl:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border cursor-pointer"
+            className="inline-flex xl:hidden h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -221,7 +221,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Menú Desplegable Móvil / Tablet */}
       {mobileMenuOpen ? (
         <div
-          className="xl:hidden border-t px-5 py-4 space-y-3"
+          className="xl:hidden border-t px-4 sm:px-5 py-4 space-y-3"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-hairline)',

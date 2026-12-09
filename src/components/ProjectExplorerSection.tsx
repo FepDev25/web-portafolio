@@ -51,7 +51,7 @@ const ExplorerCard: React.FC<{
 
   return (
     <article
-      className="flex flex-col overflow-hidden rounded-2xl border transition-all hover:-translate-y-0.5"
+      className="min-w-0 flex flex-col overflow-hidden rounded-2xl border transition-all hover:-translate-y-0.5"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-strong)',
@@ -121,9 +121,9 @@ const ExplorerCard: React.FC<{
       </div>
 
       {/* Cuerpo compacto */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
         <div>
-          <div className="mb-2.5 flex items-center justify-between gap-2">
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span
               className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] font-semibold"
               style={{ color: 'var(--accent-primary)' }}
@@ -264,19 +264,19 @@ export const ProjectExplorerSection: React.FC<ProjectExplorerSectionProps> = ({
       {/* Modal Lightbox */}
       {lightbox ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-4 backdrop-blur-xs"
           onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.projectTitle}
         >
           <div
-            className="w-full max-w-5xl overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
             style={{ borderColor: 'rgba(148, 163, 184, 0.3)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
-              <div>
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 sm:px-5 py-3.5">
+              <div className="min-w-0">
                 <div className="font-mono-tech text-xs text-blue-400">
                   {lightbox.projectTitle}
                 </div>
@@ -287,14 +287,14 @@ export const ProjectExplorerSection: React.FC<ProjectExplorerSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
-                className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 cursor-pointer"
+                className="shrink-0 rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 cursor-pointer"
                 aria-label="Cerrar vista ampliada"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-6">
+            <div className="overflow-y-auto p-4 sm:p-6">
               <img
                 src={lightbox.screenshot.src}
                 alt={lightbox.screenshot.caption[lang]}

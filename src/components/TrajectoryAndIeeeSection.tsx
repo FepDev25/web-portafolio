@@ -48,10 +48,10 @@ export const TrajectoryAndIeeeSection: React.FC<
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Columna Izquierda: Paper IEEE GPECOM 2026 + Nominación PENSER (7 cols) */}
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             {/* Tarjeta Principal: Publicación IEEE GPECOM 2026 */}
             <article
-              className="rounded-2xl border p-6 sm:p-7"
+              className="rounded-2xl border p-5 sm:p-7"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
@@ -67,13 +67,13 @@ export const TrajectoryAndIeeeSection: React.FC<
                     color: 'var(--amber-text)',
                   }}
                 >
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {isEs
                     ? 'PUBLICACIÓN CIENTÍFICA • IEEE GPECOM 2026 (NÁPOLES, ITALIA)'
                     : 'PEER-REVIEWED PAPER • IEEE GPECOM 2026 (NAPLES, ITALY)'}
                 </span>
                 <span
-                  className="font-mono-tech text-xs font-semibold"
+                  className="font-mono-tech break-all text-xs font-semibold"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   DOI: {PROFILE_INFO.ieeeDoiCode}
@@ -133,7 +133,7 @@ export const TrajectoryAndIeeeSection: React.FC<
 
             {/* Tarjeta: Reconocimiento Internacional PENSER 2026 */}
             <article
-              className="rounded-2xl border p-6 sm:p-7"
+              className="rounded-2xl border p-5 sm:p-7"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
@@ -149,7 +149,7 @@ export const TrajectoryAndIeeeSection: React.FC<
                     color: 'var(--accent-primary)',
                   }}
                 >
-                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {isEs
                     ? 'RECONOCIMIENTO INTERNACIONAL • BOTHELL, WA, EE. UU.'
                     : 'INTERNATIONAL HONOR • BOTHELL, WA, USA'}
@@ -183,17 +183,17 @@ export const TrajectoryAndIeeeSection: React.FC<
           </div>
 
           {/* Columna Derecha: Experiencia ELECAUSTRO SCADA + Educación UPS Volky (5 cols) */}
-          <div className="space-y-6 lg:col-span-5">
+          <div className="min-w-0 space-y-6 lg:col-span-5">
             {/* Experiencia Industrial: ELECAUSTRO S.A. */}
             <article
-              className="rounded-2xl border p-6"
+              className="rounded-2xl border p-5 sm:p-6"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
                 boxShadow: 'var(--shadow-card)',
               }}
             >
-              <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span
                   className="font-mono-tech inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold"
                   style={{
@@ -202,7 +202,7 @@ export const TrajectoryAndIeeeSection: React.FC<
                     color: 'var(--emerald-text)',
                   }}
                 >
-                  <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Activity className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {isEs ? 'EXPERIENCIA INDUSTRIAL' : 'INDUSTRIAL EXPERIENCE'}
                 </span>
                 <span
@@ -264,14 +264,14 @@ export const TrajectoryAndIeeeSection: React.FC<
 
             {/* Educación & Tesis Volky: Universidad Politécnica Salesiana */}
             <article
-              className="rounded-2xl border p-6"
+              className="rounded-2xl border p-5 sm:p-6"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
                 boxShadow: 'var(--shadow-card)',
               }}
             >
-              <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span
                   className="font-mono-tech inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11px] font-semibold"
                   style={{
@@ -280,7 +280,7 @@ export const TrajectoryAndIeeeSection: React.FC<
                     color: 'var(--text-primary)',
                   }}
                 >
-                  <GraduationCap className="h-3.5 w-3.5" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
+                  <GraduationCap className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
                   {isEs ? 'EDUCACIÓN UNIVERSITARIA & TESIS IA' : 'UNIVERSITY EDUCATION & AI THESIS'}
                 </span>
                 <span

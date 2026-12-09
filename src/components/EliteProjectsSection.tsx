@@ -67,7 +67,7 @@ const ProjectCard: React.FC<{
   return (
     <article
       id={`proyecto-${project.id}`}
-      className="overflow-hidden rounded-2xl border transition-shadow"
+      className="min-w-0 overflow-hidden rounded-2xl border transition-shadow"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-strong)',
@@ -76,7 +76,7 @@ const ProjectCard: React.FC<{
     >
       {/* Barra Superior de Tarjeta */}
       <div
-        className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3 sm:px-6"
+        className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
         style={{
           backgroundColor: 'var(--bg-subtle)',
           borderColor: 'var(--border-hairline)',
@@ -111,7 +111,7 @@ const ProjectCard: React.FC<{
 
         {/* Selector de Vista: Impacto & Capturas vs. Arquitectura */}
         <div
-          className="inline-flex rounded-lg border p-1 gap-1"
+          className="flex w-full sm:w-auto rounded-lg border p-1 gap-1"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',
@@ -124,7 +124,7 @@ const ProjectCard: React.FC<{
             role="tab"
             aria-selected={activeTab === 'overview'}
             onClick={() => setActiveTab('overview')}
-            className="font-mono-tech rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all"
+            className="font-mono-tech flex-1 sm:flex-initial text-center rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs leading-tight font-semibold cursor-pointer transition-all"
             style={
               activeTab === 'overview'
                 ? {
@@ -144,7 +144,7 @@ const ProjectCard: React.FC<{
             role="tab"
             aria-selected={activeTab === 'arch'}
             onClick={() => setActiveTab('arch')}
-            className="font-mono-tech rounded-md px-3 py-1.5 text-xs font-semibold cursor-pointer transition-all"
+            className="font-mono-tech flex-1 sm:flex-initial text-center rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs leading-tight font-semibold cursor-pointer transition-all"
             style={
               activeTab === 'arch'
                 ? {
@@ -163,7 +163,7 @@ const ProjectCard: React.FC<{
       </div>
 
       {/* Cuerpo de la Tarjeta */}
-      <div className="p-5 sm:p-7">
+      <div className="p-4 sm:p-7">
         {/* Fila de Título y Enlaces */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -227,7 +227,7 @@ const ProjectCard: React.FC<{
         {activeTab === 'overview' ? (
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
             {/* Columna Izquierda: Resumen, Insignias de Evidencia, Bullets y Stack (6 cols) */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <p
                 className="mb-4 text-[14.5px] leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
@@ -294,7 +294,7 @@ const ProjectCard: React.FC<{
             </div>
 
             {/* Columna Derecha: Marco de Navegador con Carrusel de Capturas (6 cols) */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div
                 className="overflow-hidden rounded-xl border"
                 style={{
@@ -311,18 +311,17 @@ const ProjectCard: React.FC<{
                     borderColor: 'var(--border-hairline)',
                   }}
                 >
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
                     <span className="h-2.5 w-2.5 rounded-full bg-slate-400/70" />
                     <span className="h-2.5 w-2.5 rounded-full bg-slate-400/70" />
                     <span className="h-2.5 w-2.5 rounded-full bg-slate-400/70" />
                   </div>
                   <div
-                    className="font-mono-tech truncate rounded border px-2.5 py-0.5 text-[10.5px]"
+                    className="font-mono-tech min-w-0 flex-1 sm:max-w-[260px] truncate rounded border px-2.5 py-0.5 text-center text-[10.5px]"
                     style={{
                       backgroundColor: 'var(--bg-surface)',
                       borderColor: 'var(--border-hairline)',
                       color: 'var(--text-muted)',
-                      maxWidth: '250px',
                     }}
                   >
                     {currentSlide.urlBar}
@@ -336,7 +335,7 @@ const ProjectCard: React.FC<{
                         hasRealImage,
                       })
                     }
-                    className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] cursor-pointer transition-colors"
+                    className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[11px] cursor-pointer transition-colors"
                     style={{ color: 'var(--text-secondary)' }}
                     title={t.btnZoomSlide}
                     aria-label={t.btnZoomSlide}
@@ -424,13 +423,13 @@ const ProjectCard: React.FC<{
                         </div>
                       </div>
 
-                      <div className="relative z-1 flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
-                        <span>
+                      <div className="relative z-1 flex items-center justify-between gap-2 text-[10px] font-mono-tech text-slate-400">
+                        <span className="min-w-0 truncate">
                           {lang === 'es'
                             ? `Ruta lista: public${currentSlide.imageSrc}`
                             : `Ready path: public${currentSlide.imageSrc}`}
                         </span>
-                        <span className="text-blue-300 group-hover:underline">
+                        <span className="shrink-0 text-blue-300 group-hover:underline">
                           {t.btnZoomSlide} ↗
                         </span>
                       </div>
@@ -516,7 +515,7 @@ const ProjectCard: React.FC<{
         ) : (
           /* VISTA 2: DIAGRAMA MERMAID DE ARQUITECTURA */
           <div
-            className="rounded-xl border p-5"
+            className="min-w-0 overflow-hidden rounded-xl border p-3.5 sm:p-5"
             style={{
               backgroundColor: 'var(--bg-canvas)',
               borderColor: 'var(--border-strong)',
@@ -543,6 +542,14 @@ const ProjectCard: React.FC<{
               theme={theme}
               label={project.architecture.diagramTitle[lang]}
             />
+            <p
+              className="font-mono-tech mt-2 text-center text-[10.5px] sm:hidden"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              {lang === 'es'
+                ? '← Desliza el diagrama horizontalmente →'
+                : '← Swipe diagram horizontally →'}
+            </p>
           </div>
         )}
       </div>
@@ -603,19 +610,19 @@ export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
       {/* Modal Lightbox para ver Capturas en Grande */}
       {lightbox ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-4 backdrop-blur-xs"
           onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.slide.title[lang]}
         >
           <div
-            className="w-full max-w-5xl overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
             style={{ borderColor: 'rgba(148, 163, 184, 0.3)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
-              <div>
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-4 sm:px-5 py-3.5">
+              <div className="min-w-0">
                 <div className="font-mono-tech text-xs text-blue-400">
                   {lightbox.projectTitle}
                 </div>
@@ -626,14 +633,14 @@ export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
-                className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 cursor-pointer"
+                className="shrink-0 rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 cursor-pointer"
                 aria-label="Cerrar vista ampliada"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-6">
+            <div className="overflow-y-auto p-4 sm:p-6">
               {lightbox.hasRealImage && lightbox.slide.imageSrc ? (
                 <div className="space-y-3">
                   <img

@@ -122,7 +122,7 @@ export const MermaidDiagram: React.FC<MermaidDiagramProps> = ({
 
   return (
     <div
-      className="overflow-x-auto py-2 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full"
+      className="w-full max-w-full overflow-x-auto py-2 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:min-w-[540px] sm:[&_svg]:min-w-0 sm:[&_svg]:max-w-full"
       aria-label={label}
       dangerouslySetInnerHTML={{ __html: svg }}
     />

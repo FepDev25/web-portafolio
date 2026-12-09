@@ -66,10 +66,10 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Columna Izquierda: Propuesta de Valor (7 cols) */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {/* Pill de Estado */}
             <div
-              className="font-mono-tech mb-5 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium"
+              className="font-mono-tech mb-5 inline-flex max-w-full items-center gap-2.5 rounded-xl sm:rounded-full border px-3 sm:px-3.5 py-1.5 text-[10.5px] sm:text-[11.5px] leading-snug font-medium"
               style={{
                 backgroundColor: 'var(--emerald-bg)',
                 borderColor: 'var(--emerald-border)',
@@ -77,7 +77,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
               }}
             >
               <span
-                className="h-2 w-2 rounded-full animate-pulse"
+                className="h-2 w-2 shrink-0 rounded-full animate-pulse"
                 style={{ backgroundColor: 'var(--emerald-dot)' }}
                 aria-hidden="true"
               />
@@ -202,7 +202,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
           </div>
 
           {/* Columna Derecha: Fotografía Opción A (Editorial Volky) (5 cols) */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div
               className="overflow-hidden rounded-2xl border transition-all"
               style={{
@@ -213,7 +213,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
             >
               {/* Barra Técnica Superior */}
               <div
-                className="font-mono-tech flex items-center justify-between border-b px-4 py-2.5 text-[11px] font-medium"
+                className="font-mono-tech flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b px-3.5 sm:px-4 py-2.5 text-[10px] sm:text-[11px] font-medium"
                 style={{
                   backgroundColor: 'var(--bg-subtle)',
                   borderColor: 'var(--border-hairline)',
@@ -239,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                 />
                 {/* Sutil insignia flotante sobre la foto */}
                 <div
-                  className="font-mono-tech absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg border px-3 py-1.5 text-[11px] backdrop-blur-md"
+                  className="font-mono-tech absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded-lg border px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] backdrop-blur-md"
                   style={{
                     backgroundColor: 'rgba(15, 23, 42, 0.78)',
                     borderColor: 'rgba(255, 255, 255, 0.16)',
@@ -247,7 +247,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                   }}
                 >
                   <span className="inline-flex items-center gap-1.5 font-semibold text-blue-300">
-                    <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     Ing. Ciencias de la Computación
                   </span>
                   <span className="text-slate-300">UPS • Cuenca</span>
@@ -295,7 +295,9 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
             boxShadow: 'var(--shadow-card)',
           }}
         >
-          {metrics.map((m, idx) => {
+          {metrics.map((m) => {
+            const metricBorderClass =
+              'border-b last:border-b-0 sm:[&:nth-child(n+3)]:border-b-0 sm:odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0';
             const content = (
               <>
                 <div className="flex items-center justify-between">
@@ -334,9 +336,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
                 href={m.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`block p-5 transition-colors hover:opacity-95 ${
-                  idx < metrics.length - 1 ? 'border-b sm:border-r lg:border-b-0' : ''
-                }`}
+                className={`block p-4 sm:p-5 transition-colors hover:opacity-95 ${metricBorderClass}`}
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
                 {content}
@@ -344,9 +344,7 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
             ) : (
               <div
                 key={m.label}
-                className={`p-5 ${
-                  idx < metrics.length - 1 ? 'border-b sm:border-r lg:border-b-0' : ''
-                }`}
+                className={`p-4 sm:p-5 ${metricBorderClass}`}
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
                 {content}
