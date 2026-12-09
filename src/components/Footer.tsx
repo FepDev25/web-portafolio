@@ -153,9 +153,19 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             color: 'var(--text-muted)',
           }}
         >
-          <div className="font-mono-tech">
-            © {new Date().getFullYear()} {PROFILE_INFO.name} • Java / Spring
-            Boot • FastAPI • PostgreSQL • Applied AI
+          <div className="font-mono-tech flex items-center gap-2.5">
+            <img
+              src="/logo-fp.webp"
+              alt={PROFILE_INFO.monogram}
+              width={24}
+              height={24}
+              className="h-6 w-6 shrink-0 rounded-md border object-cover"
+              style={{ borderColor: 'var(--border-strong)' }}
+            />
+            <span>
+              © {new Date().getFullYear()} {PROFILE_INFO.name} • Java / Spring
+              Boot • FastAPI • PostgreSQL • Applied AI
+            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 font-medium">

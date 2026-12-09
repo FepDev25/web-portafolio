@@ -63,7 +63,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
   const matchingExplorer = EXPLORER_PROJECTS.filter((p) => {
     if (!q) return false;
-    const text = `${p.title} ${p.subtitle[lang]} ${p.stack.join(' ')}`.toLowerCase();
+    const text = `${p.title} ${p.description[lang]} ${p.stack.join(' ')}`.toLowerCase();
     return text.includes(q);
   });
 

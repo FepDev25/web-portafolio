@@ -3,10 +3,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
-  Cpu,
   ExternalLink,
   Image as ImageIcon,
   Layers,
+  Lock,
   Maximize2,
   X,
 } from 'lucide-react';
@@ -17,9 +17,11 @@ import {
   ProjectScreenshot,
   UI_STRINGS,
 } from '../data/portfolioData';
+import { MermaidDiagram } from './MermaidDiagram';
 
 interface EliteProjectsSectionProps {
   lang: Language;
+  theme: 'light' | 'dark';
   forcedArchProjectId?: string | null;
 }
 
@@ -32,9 +34,10 @@ interface LightboxState {
 const ProjectCard: React.FC<{
   project: EliteProject;
   lang: Language;
+  theme: 'light' | 'dark';
   forceArchTab: boolean;
   onOpenLightbox: (state: LightboxState) => void;
-}> = ({ project, lang, forceArchTab, onOpenLightbox }) => {
+}> = ({ project, lang, theme, forceArchTab, onOpenLightbox }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'arch'>('overview');
   const [slideIdx, setSlideIdx] = useState(0);
   const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
@@ -162,7 +165,7 @@ const ProjectCard: React.FC<{
       {/* Cuerpo de la Tarjeta */}
       <div className="p-5 sm:p-7">
         {/* Fila de Título y Enlaces */}
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3
               className="text-xl sm:text-2xl font-extrabold tracking-tight"
@@ -170,12 +173,6 @@ const ProjectCard: React.FC<{
             >
               {project.title[lang]}
             </h3>
-            <p
-              className="mt-1 text-sm font-medium"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              {project.subtitle[lang]}
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -184,7 +181,7 @@ const ProjectCard: React.FC<{
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white shadow-xs transition-opacity hover:opacity-95"
+                className="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold text-white shadow-sm transition-opacity hover:opacity-90"
                 style={{ backgroundColor: 'var(--accent-primary)' }}
               >
                 <span>{t.btnLiveDemo}</span>
@@ -196,7 +193,7 @@ const ProjectCard: React.FC<{
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors hover:opacity-85"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   borderColor: 'var(--border-strong)',
@@ -206,6 +203,22 @@ const ProjectCard: React.FC<{
                 <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t.btnSourceCode}</span>
               </a>
+            ) : project.repoPrivate ? (
+              <button
+                type="button"
+                disabled
+                title={t.privateRepoTooltip}
+                aria-disabled="true"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold opacity-50 cursor-not-allowed select-none"
+                style={{
+                  backgroundColor: 'var(--bg-subtle)',
+                  borderColor: 'var(--border-hairline)',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t.btnSourceCode}</span>
+              </button>
             ) : null}
           </div>
         </div>
@@ -213,8 +226,8 @@ const ProjectCard: React.FC<{
         {/* VISTA 1: LAYOUT DIVIDIDO (IMPACTO A LA IZQUIERDA + CARRUSEL DE CAPTURAS A LA DERECHA) */}
         {activeTab === 'overview' ? (
           <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-            {/* Columna Izquierda: Resumen, Insignias de Evidencia, Bullets y Stack (7 cols) */}
-            <div className="lg:col-span-7">
+            {/* Columna Izquierda: Resumen, Insignias de Evidencia, Bullets y Stack (6 cols) */}
+            <div className="lg:col-span-6">
               <p
                 className="mb-4 text-[14.5px] leading-relaxed"
                 style={{ color: 'var(--text-secondary)' }}
@@ -223,7 +236,7 @@ const ProjectCard: React.FC<{
               </p>
 
               {/* Insignias de Evidencia de Ingeniería */}
-              <div className="mb-5 flex flex-wrap gap-2">
+              <div className="mb-4 flex flex-wrap gap-2">
                 {project.evidenceBadges.map((badge, idx) => (
                   <span
                     key={idx}
@@ -240,7 +253,7 @@ const ProjectCard: React.FC<{
               </div>
 
               {/* Puntos Técnicos Clave */}
-              <ul className="mb-6 space-y-2.5">
+              <ul className="mb-5 space-y-2">
                 {project.highlights.map((item, idx) => (
                   <li
                     key={idx}
@@ -280,8 +293,8 @@ const ProjectCard: React.FC<{
               </div>
             </div>
 
-            {/* Columna Derecha: Marco de Navegador con Carrusel de Capturas (5 cols) */}
-            <div className="lg:col-span-5">
+            {/* Columna Derecha: Marco de Navegador con Carrusel de Capturas (6 cols) */}
+            <div className="lg:col-span-6">
               <div
                 className="overflow-hidden rounded-xl border"
                 style={{
@@ -343,7 +356,7 @@ const ProjectCard: React.FC<{
                   }
                   className="group relative aspect-16/10 w-full cursor-pointer overflow-hidden bg-slate-950 p-4 flex flex-col justify-between text-left"
                 >
-                  {/* Intento de carga silenciosa de imagen real si Felipe la coloca en /public/projects/<slug>/slide-X.png */}
+                  {/* Intento de carga silenciosa de imagen real si existe en /public/projects/<slug>/ */}
                   {currentSlide.imageSrc ? (
                     <img
                       src={currentSlide.imageSrc}
@@ -360,72 +373,80 @@ const ProjectCard: React.FC<{
                           [currentSlide.id]: false,
                         }))
                       }
-                      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] ${
+                      className={`absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                        currentSlide.imageFit === 'contain'
+                          ? 'object-contain bg-slate-950'
+                          : 'object-cover object-top'
+                      } ${
                         hasRealImage ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none'
                       }`}
                     />
                   ) : null}
 
-                  {/* Wireframe Placeholder Técnico de Alta Precisión (visible mientras no haya PNG real) */}
-                  <div
-                    className="pointer-events-none absolute inset-0 opacity-20"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)',
-                      backgroundSize: '24px 24px',
-                    }}
-                  />
+                  {/* Wireframe Placeholder Técnico de Alta Precisión (visible mientras no haya captura real) */}
+                  {!hasRealImage ? (
+                    <>
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-20"
+                        style={{
+                          backgroundImage:
+                            'linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)',
+                          backgroundSize: '24px 24px',
+                        }}
+                      />
 
-                  <div className="relative z-1 flex items-center justify-between gap-2">
-                    <span className="font-mono-tech inline-flex items-center gap-1.5 rounded border border-blue-400/40 bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-200">
-                      <ImageIcon className="h-3 w-3" aria-hidden="true" />
-                      {currentSlide.tag[lang]}
-                    </span>
-                  </div>
+                      <div className="relative z-1 flex items-center justify-between gap-2">
+                        <span className="font-mono-tech inline-flex items-center gap-1.5 rounded border border-blue-400/40 bg-blue-500/20 px-2 py-0.5 text-[10px] font-semibold text-blue-200">
+                          <ImageIcon className="h-3 w-3" aria-hidden="true" />
+                          {currentSlide.tag[lang]}
+                        </span>
+                      </div>
 
-                  {/* Tarjeta interna simulando UI del sistema */}
-                  <div className="relative z-1 my-auto rounded-lg border border-slate-700/80 bg-slate-900/90 p-3.5 backdrop-blur-xs">
-                    <div className="font-mono-tech text-xs font-bold text-white">
-                      {currentSlide.title[lang]}
-                    </div>
-                    <p className="mt-1 text-[11.5px] leading-snug text-slate-300">
-                      {currentSlide.description[lang]}
-                    </p>
-                    <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-800 pt-2.5">
-                      {currentSlide.kpis.map((kpi, kIdx) => (
-                        <div key={kIdx} className="rounded bg-slate-950/80 px-2 py-1">
-                          <div className="font-mono-tech text-[9.5px] text-slate-400">
-                            {kpi.label[lang]}
-                          </div>
-                          <div className="font-mono-tech text-[10.5px] font-semibold text-blue-300 truncate">
-                            {kpi.value}
-                          </div>
+                      {/* Tarjeta interna simulando UI del sistema */}
+                      <div className="relative z-1 my-auto rounded-lg border border-slate-700/80 bg-slate-900/90 p-3.5 backdrop-blur-xs">
+                        <div className="font-mono-tech text-xs font-bold text-white">
+                          {currentSlide.title[lang]}
                         </div>
-                      ))}
-                    </div>
-                  </div>
+                        <p className="mt-1 text-[11.5px] leading-snug text-slate-300">
+                          {currentSlide.description[lang]}
+                        </p>
+                        <div className="mt-3 grid grid-cols-3 gap-2 border-t border-slate-800 pt-2.5">
+                          {currentSlide.kpis.map((kpi, kIdx) => (
+                            <div key={kIdx} className="rounded bg-slate-950/80 px-2 py-1">
+                              <div className="font-mono-tech text-[9.5px] text-slate-400">
+                                {kpi.label[lang]}
+                              </div>
+                              <div className="font-mono-tech text-[10.5px] font-semibold text-blue-300 truncate">
+                                {kpi.value}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
 
-                  <div className="relative z-1 flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
-                    <span>
-                      {lang === 'es'
-                        ? `Ruta lista: public${currentSlide.imageSrc}`
-                        : `Ready path: public${currentSlide.imageSrc}`}
-                    </span>
-                    <span className="text-blue-300 group-hover:underline">
-                      {t.btnZoomSlide} ↗
-                    </span>
-                  </div>
+                      <div className="relative z-1 flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
+                        <span>
+                          {lang === 'es'
+                            ? `Ruta lista: public${currentSlide.imageSrc}`
+                            : `Ready path: public${currentSlide.imageSrc}`}
+                        </span>
+                        <span className="text-blue-300 group-hover:underline">
+                          {t.btnZoomSlide} ↗
+                        </span>
+                      </div>
+                    </>
+                  ) : null}
                 </div>
 
                 {/* Controles del Carrusel */}
                 <div
-                  className="flex items-center justify-between border-t px-3.5 py-2"
+                  className="flex items-center justify-between gap-3 border-t px-3.5 py-2"
                   style={{
                     backgroundColor: 'var(--bg-surface)',
                     borderColor: 'var(--border-hairline)',
                   }}
                 >
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     {project.screenshots.map((s, idx) => (
                       <button
                         key={s.id}
@@ -444,7 +465,17 @@ const ProjectCard: React.FC<{
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  {hasRealImage ? (
+                    <span
+                      className="min-w-0 truncate text-[11px] font-medium"
+                      style={{ color: 'var(--text-secondary)' }}
+                      title={currentSlide.title[lang]}
+                    >
+                      {currentSlide.title[lang]}
+                    </span>
+                  ) : null}
+
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       onClick={handlePrevSlide}
@@ -483,111 +514,35 @@ const ProjectCard: React.FC<{
             </div>
           </div>
         ) : (
-          /* VISTA 2: ARQUITECTURA DE 4 CAPAS + DECISIONES TÉCNICAS A ANCHO COMPLETO */
-          <div className="space-y-6">
-            <div
-              className="rounded-xl border p-5"
-              style={{
-                backgroundColor: 'var(--bg-canvas)',
-                borderColor: 'var(--border-strong)',
-              }}
-            >
+          /* VISTA 2: DIAGRAMA MERMAID DE ARQUITECTURA */
+          <div
+            className="rounded-xl border p-5"
+            style={{
+              backgroundColor: 'var(--bg-canvas)',
+              borderColor: 'var(--border-strong)',
+            }}
+          >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div
-                className="font-mono-tech mb-4 flex items-center gap-2 text-xs font-bold"
+                className="font-mono-tech flex items-center gap-2 text-xs font-bold"
                 style={{ color: 'var(--accent-primary)' }}
               >
-                <Layers className="h-4 w-4" aria-hidden="true" />
+                <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{t.archFlowLabel}</span>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {project.architecture.layers.map((layer) => (
-                  <div
-                    key={layer.step}
-                    className="flex flex-col justify-between rounded-lg border border-t-4 p-4 transition-transform hover:-translate-y-0.5"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      borderColor: 'var(--border-strong)',
-                      borderTopColor: 'var(--accent-primary)',
-                    }}
-                  >
-                    <div>
-                      <div
-                        className="font-mono-tech text-[10.5px] font-semibold uppercase tracking-wider"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {layer.step} // {layer.layer[lang]}
-                      </div>
-                      <div
-                        className="font-mono-tech mt-1 text-sm font-bold"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {layer.title}
-                      </div>
-                      <p
-                        className="mt-2 text-xs leading-relaxed"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        {layer.description[lang]}
-                      </p>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap gap-1 pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-                      {layer.techs.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono-tech rounded px-1.5 py-0.5 text-[10px] font-medium"
-                          style={{
-                            backgroundColor: 'var(--accent-soft)',
-                            color: 'var(--accent-primary)',
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Decisiones de Ingeniería */}
-            <div>
-              <div
-                className="font-mono-tech mb-3 flex items-center gap-2 text-xs font-bold"
-                style={{ color: 'var(--text-muted)' }}
+              <span
+                className="font-mono-tech text-xs font-medium"
+                style={{ color: 'var(--text-secondary)' }}
               >
-                <Cpu className="h-4 w-4" style={{ color: 'var(--accent-primary)' }} aria-hidden="true" />
-                <span>{t.archDecisionsLabel}</span>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {project.architecture.decisions.map((dec, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-r-xl border border-l-4 p-4"
-                    style={{
-                      backgroundColor: 'var(--bg-subtle)',
-                      borderColor: 'var(--border-hairline)',
-                      borderLeftColor: 'var(--accent-primary)',
-                    }}
-                  >
-                    <h4
-                      className="text-sm font-bold"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {dec.question[lang]}
-                    </h4>
-                    <p
-                      className="mt-1.5 text-[13px] leading-relaxed"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      {dec.answer[lang]}
-                    </p>
-                  </div>
-                ))}
-              </div>
+                {project.architecture.diagramTitle[lang]}
+              </span>
             </div>
+
+            <MermaidDiagram
+              chart={project.architecture.mermaid[lang]}
+              theme={theme}
+              label={project.architecture.diagramTitle[lang]}
+            />
           </div>
         )}
       </div>
@@ -597,6 +552,7 @@ const ProjectCard: React.FC<{
 
 export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
   lang,
+  theme,
   forcedArchProjectId,
 }) => {
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
@@ -636,6 +592,7 @@ export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
               key={project.id}
               project={project}
               lang={lang}
+              theme={theme}
               forceArchTab={forcedArchProjectId === project.id}
               onOpenLightbox={(state) => setLightbox(state)}
             />
@@ -653,7 +610,7 @@ export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
           aria-label={lightbox.slide.title[lang]}
         >
           <div
-            className="w-full max-w-3xl overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
+            className="w-full max-w-5xl overflow-hidden rounded-2xl border bg-slate-900 text-white shadow-2xl"
             style={{ borderColor: 'rgba(148, 163, 184, 0.3)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -678,11 +635,16 @@ export const EliteProjectsSection: React.FC<EliteProjectsSectionProps> = ({
 
             <div className="p-6">
               {lightbox.hasRealImage && lightbox.slide.imageSrc ? (
-                <img
-                  src={lightbox.slide.imageSrc}
-                  alt={lightbox.slide.title[lang]}
-                  className="max-h-[65vh] w-full rounded-lg object-contain"
-                />
+                <div className="space-y-3">
+                  <img
+                    src={lightbox.slide.imageSrc}
+                    alt={lightbox.slide.title[lang]}
+                    className="max-h-[70vh] w-full rounded-lg bg-slate-950 object-contain"
+                  />
+                  <p className="text-center text-xs leading-relaxed text-slate-300">
+                    {lightbox.slide.description[lang]}
+                  </p>
+                </div>
               ) : (
                 <div className="rounded-xl border border-slate-800 bg-slate-950 p-6 space-y-4">
                   <span className="font-mono-tech inline-block rounded border border-blue-400/40 bg-blue-500/20 px-2.5 py-1 text-xs text-blue-300">

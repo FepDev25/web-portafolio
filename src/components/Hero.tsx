@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   ExternalLink,
-  FileText,
   Mic,
 } from 'lucide-react';
 import { Language, PROFILE_INFO, UI_STRINGS } from '../data/portfolioData';
@@ -20,8 +19,8 @@ const CORE_STACK_CHIPS = [
   'PostgreSQL + RLS + pgvector',
   'Python / FastAPI',
   'React 19 + TypeScript',
-  'Redis Streams',
-  'Testcontainers & Playwright',
+  'Spring AI / RAG',
+  'Go & Docker',
 ];
 
 export const Hero: React.FC<HeroProps> = ({ lang }) => {
@@ -172,22 +171,6 @@ export const Hero: React.FC<HeroProps> = ({ lang }) => {
               >
                 <span>LinkedIn</span>
                 <ExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
-              </a>
-
-              <a
-                href={PROFILE_INFO.ieeeDoiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold transition-colors"
-                style={{
-                  backgroundColor: 'var(--amber-bg)',
-                  borderColor: 'var(--amber-border)',
-                  color: 'var(--amber-text)',
-                }}
-                title="IEEE GPECOM 2026 Publication DOI"
-              >
-                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>IEEE DOI ↗</span>
               </a>
             </div>
 

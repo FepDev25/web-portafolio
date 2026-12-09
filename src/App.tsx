@@ -68,6 +68,7 @@ export const App: React.FC = () => {
         <Hero lang={lang} />
         <EliteProjectsSection
           lang={lang}
+          theme={theme}
           forcedArchProjectId={forcedArchProjectId}
         />
         <ProjectExplorerSection lang={lang} />

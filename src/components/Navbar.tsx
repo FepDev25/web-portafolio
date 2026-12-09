@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '#proyectos-elite', label: t.navElite },
     { href: '#explorador', label: t.navExplorer },
     { href: '#trayectoria', label: t.navTrajectory },
-    { href: '#matriz-ingenieria', label: t.navMatrix },
+    { href: '#certificaciones', label: t.navMatrix },
     { href: '#contacto', label: t.navContact },
   ];
 
@@ -51,12 +51,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           href="#top"
           className="flex shrink-0 items-center gap-3.5 text-left group focus:outline-none"
         >
-          <div
-            className="font-mono-tech flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-105"
-            style={{ backgroundColor: 'var(--accent-primary)' }}
-          >
-            {PROFILE_INFO.monogram}
-          </div>
+          <img
+            src="/logo-fp.webp"
+            alt={PROFILE_INFO.monogram}
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-xl border object-cover shadow-xs transition-transform group-hover:scale-105"
+            style={{ borderColor: 'var(--border-strong)' }}
+          />
           <div className="flex flex-col whitespace-nowrap">
             <span
               className="text-[15.5px] font-extrabold tracking-tight leading-snug"

@@ -1,13 +1,11 @@
 import React from 'react';
 import {
   Award,
-  CheckCircle2,
   ExternalLink,
   Languages,
   ShieldCheck,
 } from 'lucide-react';
 import {
-  CAPABILITY_PILLARS,
   CERTIFICATIONS_LIST,
   Language,
   UI_STRINGS,
@@ -25,125 +23,13 @@ export const EngineeringMatrixSection: React.FC<
 
   return (
     <section
-      id="matriz-ingenieria"
+      id="certificaciones"
       className="border-b py-16 sm:py-20"
       style={{ borderColor: 'var(--border-hairline)' }}
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        {/* Parte 1: Matriz de Capacidades en 4 Pilares */}
-        <div className="mb-10 max-w-3xl">
-          <div
-            className="font-mono-tech mb-2 text-xs font-bold"
-            style={{ color: 'var(--accent-primary)' }}
-          >
-            {t.matrixEyebrow}
-          </div>
-          <h2
-            className="text-2xl sm:text-3xl font-extrabold tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            {t.matrixTitle}
-          </h2>
-          <p
-            className="mt-2 text-[15px] leading-relaxed"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            {t.matrixSubtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {CAPABILITY_PILLARS.map((pillar) => (
-            <div
-              key={pillar.id}
-              className="rounded-2xl border p-6 sm:p-7"
-              style={{
-                backgroundColor: 'var(--bg-surface)',
-                borderColor: 'var(--border-strong)',
-                boxShadow: 'var(--shadow-card)',
-              }}
-            >
-              <div
-                className="font-mono-tech text-xs font-bold"
-                style={{ color: 'var(--accent-primary)' }}
-              >
-                {pillar.code}
-              </div>
-              <h3
-                className="mt-1 text-lg sm:text-xl font-extrabold"
-                style={{ color: 'var(--text-primary)' }}
-              >
-                {pillar.title[lang]}
-              </h3>
-              <p
-                className="mt-1 text-xs"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                {pillar.subtitle[lang]}
-              </p>
-
-              <div
-                className="mt-5 space-y-4 border-t pt-5"
-                style={{ borderColor: 'var(--border-hairline)' }}
-              >
-                {pillar.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="rounded-xl border p-4"
-                    style={{
-                      backgroundColor: 'var(--bg-canvas)',
-                      borderColor: 'var(--border-hairline)',
-                    }}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <h4
-                        className="font-mono-tech text-xs sm:text-[13px] font-bold"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        {skill.name}
-                      </h4>
-                      <CheckCircle2
-                        className="h-4 w-4 shrink-0"
-                        style={{ color: 'var(--emerald-text)' }}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p
-                      className="mt-1.5 text-xs leading-relaxed"
-                      style={{ color: 'var(--text-secondary)' }}
-                    >
-                      {skill.detail[lang]}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span
-                        className="font-mono-tech text-[10px] font-semibold"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        {t.provenInLabel}
-                      </span>
-                      {skill.provenIn.map((projName) => (
-                        <span
-                          key={projName}
-                          className="font-mono-tech rounded border px-2 py-0.5 text-[10.5px] font-medium"
-                          style={{
-                            backgroundColor: 'var(--accent-soft)',
-                            borderColor: 'var(--accent-border)',
-                            color: 'var(--accent-primary)',
-                          }}
-                        >
-                          {projName}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Parte 2: Certificaciones, Cursos & Idiomas */}
-        <div className="mt-16 pt-12 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+        {/* Certificaciones, Cursos & Idiomas */}
+        <div>
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <div
