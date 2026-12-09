@@ -57,6 +57,12 @@ export interface ExplorerProject {
   screenshots: ExplorerScreenshot[];
 }
 
+export interface CertificateMedia {
+  label: Record<Language, string>;
+  image: string;
+  caption: Record<Language, string>;
+}
+
 export interface CertificationItem {
   id: string;
   provider: string;
@@ -64,6 +70,8 @@ export interface CertificationItem {
   focusAreas: string[];
   status: Record<Language, string>;
   credentialUrl?: string;
+  credentialLabel?: Record<Language, string>;
+  certificates?: CertificateMedia[];
   dateLabel: string;
 }
 
@@ -1150,39 +1158,6 @@ export const EXPLORER_PROJECTS: ExplorerProject[] = [
  */
 export const CERTIFICATIONS_LIST: CertificationItem[] = [
   {
-    id: 'cert-fem-ts-react',
-    provider: 'Frontend Masters',
-    title: {
-      es: 'Especialización en JavaScript, TypeScript Moderno, React & Next.js',
-      en: 'Specialization in JavaScript, Modern TypeScript, React & Next.js',
-    },
-    focusAreas: ['TypeScript Avanzado', 'React 19 Patterns', 'Next.js Architecture', 'State Management'],
-    status: { es: 'Completado', en: 'Completed' },
-    dateLabel: '2025 – 2026',
-  },
-  {
-    id: 'cert-udemy-spring-java',
-    provider: 'Udemy — Ingeniería Backend',
-    title: {
-      es: 'Desarrollo Backend Empresarial con Java, Spring Boot & Spring Security',
-      en: 'Enterprise Backend Development with Java, Spring Boot & Spring Security',
-    },
-    focusAreas: ['Java 21', 'Spring Boot 3/4', 'Spring Security & JWT', 'JPA / Hibernate', 'REST APIs'],
-    status: { es: 'Completado', en: 'Completed' },
-    dateLabel: '2025',
-  },
-  {
-    id: 'cert-udemy-python-fastapi',
-    provider: 'Udemy — Python & APIs Asíncronas',
-    title: {
-      es: 'Arquitectura de APIs Modernas con Python 3, FastAPI & PostgreSQL',
-      en: 'Modern API Architecture with Python 3, FastAPI & PostgreSQL',
-    },
-    focusAreas: ['Python 3.12', 'FastAPI Async', 'SQLAlchemy', 'Pydantic', 'Automated Testing'],
-    status: { es: 'Completado', en: 'Completed' },
-    dateLabel: '2025',
-  },
-  {
     id: 'cert-ieee-author',
     provider: 'IEEE GPECOM 2026 — Naples, Italy',
     title: {
@@ -1192,6 +1167,111 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     focusAreas: ['Digital Twins', 'Wind Power PMSG', 'SCADA Telemetry', 'IEEE Xplore DOI'],
     status: { es: 'Publicado con DOI', en: 'Published with DOI' },
     credentialUrl: 'https://doi.org/10.1109/GPECOM70462.2026.11578476',
+    credentialLabel: { es: 'DOI', en: 'DOI' },
+    certificates: [
+      {
+        label: { es: 'Certificado IEEE', en: 'IEEE Certificate' },
+        image: '/certificates/ieee-gpecom-2026-certificate.webp',
+        caption: {
+          es: 'Certificado oficial de participación — IEEE GPECOM 2026 (Nápoles, Italia)',
+          en: 'Official Participant Certificate — IEEE GPECOM 2026 (Naples, Italy)',
+        },
+      },
+    ],
     dateLabel: '2026',
+  },
+  {
+    id: 'cert-penser-nomination',
+    provider: 'PENSER — Bothell, WA, USA',
+    title: {
+      es: 'Nominación: Reconocimiento al Estudiante Latinoamericano Destacado 2026',
+      en: 'Nomination: Outstanding Latin American Student Award 2026',
+    },
+    focusAreas: ['Excelencia Académica', 'Liderazgo en Ingeniería', 'Investigación Aplicada', 'LatAm 2026'],
+    status: { es: 'Nominación Oficial', en: 'Official Nomination' },
+    certificates: [
+      {
+        label: { es: 'Nominación PENSER', en: 'PENSER Nomination' },
+        image: '/certificates/penser-2026-nomination.webp',
+        caption: {
+          es: 'Certificado oficial de nominación — PENSER (Bothell, Washington, EE. UU.)',
+          en: 'Official Certificate of Nomination — PENSER (Bothell, Washington, USA)',
+        },
+      },
+    ],
+    dateLabel: '2026',
+  },
+  {
+    id: 'cert-fem-ts-react',
+    provider: 'Frontend Masters • 3 Learning Paths (+136h)',
+    title: {
+      es: 'Learning Paths: JavaScript (68h), TypeScript (27h) y React & Next.js (40h)',
+      en: 'Learning Paths: JavaScript (68h), TypeScript (27h) & React / Next.js (40h)',
+    },
+    focusAreas: ['JavaScript (68h 44m)', 'React & Next.js (40h 7m)', 'TypeScript 5+ (27h 23m)', 'Enterprise UI & Testing'],
+    status: { es: '3 Paths Completados', en: '3 Paths Completed' },
+    certificates: [
+      {
+        label: { es: 'JavaScript (68h)', en: 'JavaScript (68h)' },
+        image: '/certificates/fem-javascript-path.webp',
+        caption: {
+          es: 'Learning Path JavaScript (68h 44m, 8 cursos) — Frontend Masters, Jun 2026',
+          en: 'JavaScript Learning Path (68h 44m, 8 courses) — Frontend Masters, Jun 2026',
+        },
+      },
+      {
+        label: { es: 'TypeScript (27h)', en: 'TypeScript (27h)' },
+        image: '/certificates/fem-typescript-path.webp',
+        caption: {
+          es: 'Learning Path TypeScript (27h 23m, 5 cursos) — Frontend Masters, Jun 2026',
+          en: 'TypeScript Learning Path (27h 23m, 5 courses) — Frontend Masters, Jun 2026',
+        },
+      },
+      {
+        label: { es: 'React & Next.js (40h)', en: 'React & Next.js (40h)' },
+        image: '/certificates/fem-react-nextjs-path.webp',
+        caption: {
+          es: 'Learning Path React & Next.js (40h 7m, 7 cursos) — Frontend Masters, Jun 2026',
+          en: 'React & Next.js Learning Path (40h 7m, 7 courses) — Frontend Masters, Jun 2026',
+        },
+      },
+    ],
+    dateLabel: 'Jun 2026',
+  },
+  {
+    id: 'cert-udemy-spring-java',
+    provider: 'Udemy • Andrés Guzmán',
+    title: {
+      es: 'Spring Boot & Spring Framework: de Cero a Experto',
+      en: 'Spring Boot & Spring Framework: Zero to Expert',
+    },
+    focusAreas: ['Java', 'Spring Boot', 'Spring Security & JWT', 'JPA / Hibernate', 'REST APIs'],
+    status: { es: 'Completado', en: 'Completed' },
+    credentialUrl: 'https://www.udemy.com/certificate/UC-99fc72ec-4abc-40d4-b4d8-2d5733b029fe/',
+    dateLabel: 'Jun 2025',
+  },
+  {
+    id: 'cert-udemy-python-fastapi',
+    provider: 'Udemy • Eric Roby & Chad Darby',
+    title: {
+      es: 'FastAPI — The Complete Course (Beginner + Advanced)',
+      en: 'FastAPI — The Complete Course (Beginner + Advanced)',
+    },
+    focusAreas: ['FastAPI Async', 'SQLAlchemy', 'Pydantic', 'OAuth2 & JWT', 'Pytest'],
+    status: { es: 'Completado', en: 'Completed' },
+    credentialUrl: 'https://www.udemy.com/certificate/UC-544830ff-951a-449d-bea7-a317792a0efb/',
+    dateLabel: 'Dic 2025',
+  },
+  {
+    id: 'cert-udemy-python-ds-ml',
+    provider: 'Udemy • Federico Garay',
+    title: {
+      es: 'Python para Data Science & Machine Learning',
+      en: 'Python for Data Science & Machine Learning',
+    },
+    focusAreas: ['Python', 'pandas & NumPy', 'scikit-learn', 'Machine Learning', 'Análisis de Datos'],
+    status: { es: 'Completado', en: 'Completed' },
+    credentialUrl: 'https://www.udemy.com/certificate/UC-e4246371-b15c-45d9-9ecc-56b83d94c4d3/',
+    dateLabel: 'May 2025',
   },
 ];
